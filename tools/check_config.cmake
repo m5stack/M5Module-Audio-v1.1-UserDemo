@@ -1,0 +1,43 @@
+# Check at build time so menuconfig remains available to correct settings.
+cmake_minimum_required(VERSION 3.16)
+include("${DECK_SDKCONFIG}")
+
+set(errors)
+if(NOT CONFIG_IDF_TARGET STREQUAL "esp32")
+    list(APPEND errors "CONFIG_IDF_TARGET=esp32")
+endif()
+if(NOT CONFIG_ESPTOOLPY_FLASHSIZE STREQUAL "16MB")
+    list(APPEND errors "CONFIG_ESPTOOLPY_FLASHSIZE=16MB (BASIC v2.7)")
+endif()
+if(NOT CONFIG_PARTITION_TABLE_CUSTOM OR NOT CONFIG_PARTITION_TABLE_FILENAME STREQUAL "partitions.csv")
+    list(APPEND errors "custom partition table partitions.csv")
+endif()
+foreach(required IN ITEMS
+        BT_ENABLED BT_BLUEDROID_ENABLED BT_CLASSIC_ENABLED BT_A2DP_ENABLE
+        BT_AVRCP_ENABLED BT_AVRCP_CT_COVER_ART_ENABLED LV_COLOR_DEPTH_16
+        LV_FONT_SOURCE_HAN_SANS_SC_14_CJK LV_FONT_MONTSERRAT_12
+        LV_FONT_MONTSERRAT_14 LV_FONT_MONTSERRAT_16 LV_FONT_MONTSERRAT_24)
+    if(NOT CONFIG_${required})
+        list(APPEND errors "CONFIG_${required}=y")
+    endif()
+endforeach()
+if(errors)
+    list(JOIN errors ", " details)
+    message(FATAL_ERROR "Audio Deck requires ${details}. Run idf.py menuconfig or restore defaults with idf.py set-target esp32.")
+endif()
+
+if(CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ LESS 240 OR NOT CONFIG_COMPILER_OPTIMIZATION_PERF)
+    message(WARNING "Audio Deck recommends 240 MHz and performance optimization for audio and screen updates.")
+endif()
+if(NOT CONFIG_FREERTOS_HZ EQUAL 1000 OR NOT CONFIG_LV_DEF_REFR_PERIOD EQUAL 20)
+    message(WARNING "Button and display timing was tested at 1000 Hz FreeRTOS ticks and 20 ms LVGL refresh.")
+endif()
+if(CONFIG_ESP_MAIN_TASK_STACK_SIZE LESS 12288 OR NOT CONFIG_ESP_MAIN_TASK_AFFINITY_CPU1)
+    message(WARNING "Use at least 12288 bytes for the main task stack and pin it to CPU1.")
+endif()
+if(CONFIG_BT_BLE_ENABLED OR NOT CONFIG_LV_MEM_SIZE_KILOBYTES EQUAL 32)
+    message(WARNING "Audio Deck was tested with BLE disabled and a 32 KiB LVGL pool. Check DRAM and heap usage.")
+endif()
+if(NOT CONFIG_FATFS_LFN_HEAP OR NOT CONFIG_FATFS_API_ENCODING_UTF_8 OR NOT CONFIG_FATFS_USE_DYN_BUFFERS)
+    message(WARNING "Use UTF-8, heap-based long filenames and dynamic FatFs buffers for TF card playback.")
+endif()
