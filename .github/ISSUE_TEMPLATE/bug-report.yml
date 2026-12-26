@@ -1,82 +1,83 @@
-# Source:
-# https://github.com/Tinyu-Zhao/M5-Depends/blob/main/.github/ISSUE_TEMPLATE/bug-report.yml
-# See:
-# https://docs.github.com/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
-
 name: Bug report
-description: Report a problem with the code in this repository.
+description: Report a problem with M5 Audio Deck on Module Audio V1.1.
 labels:
   - "type: bug"
 body:
   - type: markdown
     attributes:
-      value: "Thank you for opening an issue on an M5Stack Arduino library repository.\n\
-      To improve the speed of resolution please review the following guidelines and common troubleshooting steps below before creating the issue:\n\
-      If you have any UIFLOW questions you can ask in the [special board](https://community.m5stack.com/category/5/uiflow), there will be many enthusiastic friends to help you.\n\
-      Do not use GitHub issues for troubleshooting projects and issues. Instead use the forums at https://community.m5stack.com to ask questions and troubleshoot why something isn't working as expected.  In many cases the problem is a common issue that you will more quickly receive help from the forum community.  GitHub issues are meant for known defects in the code.  If you don't know if there is a defect in the code then start with troubleshooting on the forum first."
-  - type: textarea
-    id: description
+      value: |
+        Please check [existing issues](https://github.com/m5stack/M5Module-Audio-v1.1-UserDemo/issues) and the [troubleshooting guide](https://github.com/m5stack/M5Module-Audio-v1.1-UserDemo#troubleshooting) first.
+        For setup questions, visit the [M5Stack community](https://community.m5stack.com/).
+  - type: dropdown
+    id: area
     attributes:
-      label: Describe the bug
-      description: A clear and concise description of what the bug is.
+      label: Affected feature
+      options:
+        - Build or flashing
+        - Startup, display or buttons
+        - Bluetooth playback, pairing or metadata
+        - Recorder
+        - TF Music or card detection
+        - Internet Radio
+        - Spectrum
+        - Monitor
+        - Generator
+        - Loopback
+        - Input selection, headset wiring or RGB LEDs
+        - Asset or font tools
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Host and module versions
+      placeholder: BASIC v2.7 + Module Audio V1.1
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version or commit
+      description: Include the version printed at startup or the Git commit you built.
+      placeholder: v1.0.0
     validations:
       required: true
   - type: textarea
+    id: environment
+    attributes:
+      label: Build and test setup
+      description: Include relevant details such as OS, ESP-IDF version, flash command and connected devices.
+      placeholder: |
+        Windows 11, ESP-IDF v5.5.4, full flash
+        J2 CTIA headset, FAT32 TF card, 44.1 kHz stereo MP3
+  - type: textarea
     id: reproduce
     attributes:
-      label: To reproduce
-      description: Provide the specific set of steps we can follow to reproduce the problem.
+      label: Steps to reproduce
+      description: Start from power-on and distinguish taps from long presses. Include how often it happens.
       placeholder: |
-        1. In this environment...
-        2. With this config...
-        3. Run '...'
-        4. See error...
+        1. Insert the TF card and power on the BASIC.
+        2. Select TF Music and tap B.
+        3. Select a track and tap B to play.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
       label: Expected behavior
-      description: What would you expect to happen after following those instructions?
     validations:
       required: true
   - type: textarea
-    id: screenshots
+    id: actual
     attributes:
-      label: Screenshots
-      description: If applicable, add screenshots to help explain your problem.
+      label: Actual behavior
+      description: Include the exact on-screen message and attach screenshots or a short video if useful.
     validations:
-      required: false
+      required: true
   - type: textarea
-    id: information
+    id: logs
     attributes:
-      label: Environment
-      description: |
-       If applicable, add screenshots to help explain your problem.
-        examples:
-          - **OS**: Ubuntu 20.04
-          - **IDE & IDE Version**: Arduino 1.8.19 Or Platform IO v2.5.0
-          - **Repository Version**: 0.4.0
-      value: |
-        - OS:
-        - IDE &IDE Version:
-        - Repository Version:
-    validations:
-      required: false
-  - type: textarea
-    id: additional
-    attributes:
-      label: Additional context
-      description: Add any additional information here.
-    validations:
-      required: false
-  - type: checkboxes
-    id: checklist
-    attributes:
-      label: Issue checklist
-      description: Please double-check that you have done each of the following things before submitting the issue.
-      options:
-        - label: I searched for previous reports in [the issue tracker](https://github.com/m5stack/M5Stack/issues?q=)
-          required: true
-        - label: My report contains all necessary details
-          required: true
+      label: Serial or build log
+      description: Paste relevant output from idf.py monitor or the build. Remove Wi-Fi credentials, private stream URLs and personal information.
+      render: text

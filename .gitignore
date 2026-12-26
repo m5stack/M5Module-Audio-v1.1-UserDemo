@@ -59,3 +59,16 @@ bin/
 obj/
 
 *.code-workspace
+
+# Audio Deck local builds, tools and design files
+/build*/
+/.local/
+/sdkconfig
+/sdkconfig.old
+/.claude/
+/preview/
+/*.pdf
+/sim/
+/tools/fonts/
+/tools/node_modules/
+__pycache__/
