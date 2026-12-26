@@ -1,6 +1,8 @@
 # Module Audio V1.1 User Demo — M5 Audio Deck
 
-**English** · [简体中文](README_CN.md) · [Quick Start](#quick-start) · [Controls](#controls) · [Internet Radio](#internet-radio) · [Development](#development) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README_CN.md)
+
+[Quick Start](#quick-start) · [Controls](#controls) · [Internet Radio](#internet-radio) · [Development](#development) · [Changelog](CHANGELOG.md)
 
 ![M5 Audio Deck on BASIC v2.7 and Module Audio v1.1](img/banner.png)
 

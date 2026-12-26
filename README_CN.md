@@ -1,6 +1,8 @@
 # Module Audio V1.1 应用示例 — M5 Audio Deck
 
-[English](README.md) · **简体中文** · [快速开始](#快速开始) · [按键操作](#按键操作) · [网络电台](#网络电台) · [二次开发](#二次开发) · [版本记录](CHANGELOG.md)
+[English](README.md) · **简体中文**
+
+[快速开始](#快速开始) · [按键操作](#按键操作) · [网络电台](#网络电台) · [二次开发](#二次开发) · [版本记录](CHANGELOG.md)
 
 ![M5 Audio Deck 蓝牙播放器与频谱界面](img/banner.png)
 
