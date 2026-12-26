@@ -35,10 +35,10 @@ jobs:
             idf.py set-target esp32
             idf.py build
             idf.py merge-bin -o M5Stack-Module_Audio_Userdemo-M5_Audio_Deck_V1.0.bin
+            cd build
+            sha256sum M5Stack-Module_Audio_Userdemo-M5_Audio_Deck_V1.0.bin > SHA256SUMS
           '
           git diff --exit-code -- dependencies.lock
-          cd build
-          sha256sum M5Stack-Module_Audio_Userdemo-M5_Audio_Deck_V1.0.bin > SHA256SUMS
       - name: Archive firmware, flash layout and notices
         uses: actions/upload-artifact@v4
         with:
